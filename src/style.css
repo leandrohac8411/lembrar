@@ -1,0 +1,509 @@
+
+#lembrar-reveal{--ink:light-dark(#23231f,#f1eee7);--sub:light-dark(#77746d,#aba79e);--paper:light-dark(#faf8f3,#23231f);--panel:light-dark(#f0ede6,#302f2b);--line:light-dark(#dedad1,#45433e);--accent:light-dark(#a54020,#f0a58a);--solid:light-dark(#b74b2c,#ec926c);--inv:light-dark(#fff,#24221f);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);color-scheme:light dark}
+#lembrar-reveal *{box-sizing:border-box}
+#lembrar-reveal button,#lembrar-reveal input,#lembrar-reveal select,#lembrar-reveal textarea{font:inherit;color:inherit}
+#lembrar-reveal button{background:none;border:0;min-width:0}
+#lembrar-reveal button:focus-visible,#lembrar-reveal input:focus-visible,#lembrar-reveal select:focus-visible,#lembrar-reveal textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#lembrar-reveal h1,#lembrar-reveal h2,#lembrar-reveal h3,#lembrar-reveal p{margin:0}
+#lembrar-reveal h1{font-size:36px;font-weight:650;letter-spacing:-1.8px;line-height:1.12}
+#lembrar-reveal h2{font-size:19px;letter-spacing:-.55px;font-weight:620}
+#lembrar-reveal h3{font-size:15px;line-height:1.4;font-weight:590}
+#lembrar-reveal svg{width:19px;height:19px;stroke-width:1.65;flex-shrink:0}
+#lembrar-reveal [hidden]{display:none!important}
+#lembrar-reveal .preview{display:flex;justify-content:center;padding:9px 0;background:transparent;border-radius:18px}
+#lembrar-reveal .mobile{width:min(100% - 8px,390px);background:var(--paper);border:1px solid var(--line);border-radius:23px;overflow:hidden;position:relative;box-shadow:0 14px 42px #00000016;display:flex;flex-direction:column;min-width:0}
+#lembrar-reveal .status{display:flex;justify-content:space-between;align-items:center;padding:12px 21px 7px;font-size:12px;font-weight:650}
+#lembrar-reveal .status-icons{display:flex;align-items:center;gap:4px}
+#lembrar-reveal .status svg{height:13px;width:13px}
+#lembrar-reveal .appbar{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:4px 17px 11px;gap:8px;border-bottom:1px solid var(--line)}
+#lembrar-reveal .appbar .wordmark{text-align:center;font-weight:750;letter-spacing:-1.3px;font-size:24px}
+#lembrar-reveal .wordmark em{color:var(--accent);font-style:normal}
+#lembrar-reveal .icon-btn{height:44px;width:44px;display:grid;place-items:center;border-radius:9px}
+#lembrar-reveal .avatar{width:39px;height:39px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;font-weight:650;font-size:12px;flex-shrink:0;background:var(--panel)}
+#lembrar-reveal .avatar.st{background:light-dark(#ead8ca,#563b2e);color:light-dark(#7b3e24,#f4c2a8)}
+#lembrar-reveal .drawer{position:absolute;z-index:5;top:82px;left:0;right:0;padding:14px 24px 22px;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 18px 26px #00000020}
+#lembrar-reveal .drawer button{display:flex;align-items:center;gap:13px;width:100%;padding:15px 1px;text-align:left;border-bottom:1px solid var(--line);font-size:16px}
+#lembrar-reveal .drawer button.current{color:var(--accent);font-weight:650}
+#lembrar-reveal .drawer .drawer-last{border:0;color:var(--sub);font-size:13px}
+#lembrar-reveal .screen{padding:24px 23px 22px;min-width:0;flex:1}
+#lembrar-reveal .muted{font-size:13px;line-height:1.5;color:var(--sub)}
+#lembrar-reveal .small{font-size:12px;color:var(--sub)}
+#lembrar-reveal .eyebrow{font-size:12px;color:var(--sub);font-weight:510;line-height:1.4;margin-bottom:8px}
+#lembrar-reveal .section{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:24px 0 9px}
+#lembrar-reveal .link{color:var(--accent);font-size:13px;font-weight:570;min-height:35px;padding:7px 0}
+#lembrar-reveal .primary{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--inv);background:var(--solid);width:100%;min-height:48px;border-radius:9px;padding:12px;font-size:14px;font-weight:600}
+#lembrar-reveal .secondary{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;min-height:46px;font-size:13px}
+#lembrar-reveal .page-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:15px}
+#lembrar-reveal .page-head .circlebtn{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:9px}
+#lembrar-reveal .page-head .circlebtn svg{width:20px;height:20px}
+#lembrar-reveal .search{display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--line);padding:8px 0;color:var(--sub);margin-bottom:9px}
+#lembrar-reveal .search input{background:none;border:0;font-size:16px;flex:1;min-width:0;height:34px;color:var(--ink)}
+#lembrar-reveal .chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-bottom:1px solid var(--line);margin:1px 0 19px}
+#lembrar-reveal .chip{font-size:12px;white-space:nowrap;font-weight:510;color:var(--sub);min-height:45px;padding:0 2px;border-bottom:2px solid transparent;margin-bottom:-1px;letter-spacing:-.25px}
+#lembrar-reveal .chip.on{color:var(--accent);font-weight:650;border-bottom:2px solid var(--accent)}
+#lembrar-reveal #lem-family-filter{grid-template-columns:repeat(3,minmax(0,1fr))}
+#lembrar-reveal .task-list{min-width:0}
+#lembrar-reveal .group-title{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--sub);font-size:12px;font-weight:600;margin-top:20px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+#lembrar-reveal .group-title:first-child{margin-top:0}
+#lembrar-reveal .group-title span:last-child{font-size:11px;font-weight:450}
+#lembrar-reveal .task{display:grid;grid-template-columns:25px minmax(0,1fr) auto;align-items:start;gap:9px;padding:13px 0;border-bottom:1px solid var(--line)}
+#lembrar-reveal .check{width:24px;height:30px;display:grid;place-items:center;position:relative;padding:0;color:var(--accent)}
+#lembrar-reveal .check:before{content:"";height:17px;width:17px;border:1px solid var(--sub);border-radius:4px;position:absolute;top:4px;left:3px}
+#lembrar-reveal .check[aria-pressed=true]:before{background:var(--solid);border-color:var(--solid)}
+#lembrar-reveal .check svg{position:absolute;top:6px;left:5px;width:13px;height:13px;color:var(--inv);stroke-width:2.5}
+#lembrar-reveal .task-info{min-width:0;padding-top:3px}
+#lembrar-reveal .task-title{font-size:14px;line-height:1.32;font-weight:540;overflow-wrap:anywhere}
+#lembrar-reveal .task-meta{font-size:11.5px;color:var(--sub);display:flex;align-items:center;gap:5px;margin-top:6px;flex-wrap:wrap}
+#lembrar-reveal .dot{height:6px;width:6px;border-radius:1px;display:inline-block;background:#779471}
+#lembrar-reveal .dot.orange{background:#ce8c51}#lembrar-reveal .dot.blue{background:#7995b2}#lembrar-reveal .dot.purple{background:#a58dbb}
+#lembrar-reveal .time{font-size:11.5px;color:var(--sub);padding-top:5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#lembrar-reveal .complete .task-title{text-decoration:line-through;color:var(--sub)}
+#lembrar-reveal .bottom{display:flex;align-items:center;gap:12px;padding:12px 20px 15px;border-top:1px solid var(--line);background:var(--paper)}
+#lembrar-reveal .bottom .voice-dock{background:var(--solid);color:var(--inv);border-radius:9px;min-height:47px;flex:1;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 13px;font-weight:650;font-size:13px}
+#lembrar-reveal .voice-dock .dock-title{display:flex;align-items:center;gap:8px;white-space:nowrap}
+#lembrar-reveal .bottom .dock-agenda{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:9px}
+#lembrar-reveal .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+#lembrar-reveal .brand{display:flex;align-items:center;gap:8px;letter-spacing:-1.2px;font-size:24px;font-weight:750}
+#lembrar-reveal .mark{background:var(--solid);color:var(--inv);display:grid;place-items:center;width:35px;height:35px;border-radius:8px}
+#lembrar-reveal .voicecard{margin-top:22px;padding:20px 0 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;display:grid;grid-template-columns:1fr 78px;gap:8px;align-items:center}
+#lembrar-reveal .voicecard h2{font-family:Georgia,serif;font-size:24px;line-height:1.22;letter-spacing:-.7px;font-weight:400;max-width:205px}
+#lembrar-reveal .voicecard p{font-size:12px;color:var(--sub);margin-top:6px}
+#lembrar-reveal .voicecard .capture{display:contents}
+#lembrar-reveal .voicecard .capture>button:first-child{grid-column:1;color:var(--accent);padding:7px 0;display:flex;align-items:center;gap:5px;font-size:13px;font-weight:600;text-align:left}
+#lembrar-reveal .voicecard .mic-orb{grid-row:1 / 3;grid-column:2;display:grid;place-items:center;width:70px;height:70px;border-radius:50%;background:var(--solid);color:var(--inv)}
+#lembrar-reveal .mic-orb svg{width:28px;height:28px}
+#lembrar-reveal .stats{display:flex;gap:15px;align-items:center;padding:14px 0 4px}
+#lembrar-reveal .stat{display:flex;align-items:center;gap:5px}
+#lembrar-reveal .stat strong{font-size:15px;font-weight:650;color:var(--accent)}
+#lembrar-reveal .stat h3{font-size:12px!important;color:var(--sub);font-weight:500}
+#lembrar-reveal .stat .small{display:none}
+#lembrar-reveal .login{padding:30px 23px}
+#lembrar-reveal .login-hero{padding-bottom:25px;border-bottom:1px solid var(--line)}
+#lembrar-reveal .login-hero .brand{margin-bottom:28px}
+#lembrar-reveal .login-hero h1{font-family:Georgia,serif;font-weight:400;font-size:42px;line-height:1.03;letter-spacing:-1.9px;max-width:250px}
+#lembrar-reveal .login-hero p{font-size:14px;line-height:1.5;color:var(--sub);margin-top:13px}
+#lembrar-reveal .login-form{padding-top:24px}
+#lembrar-reveal .field{display:flex;flex-direction:column;gap:7px;margin:14px 0;min-width:0}
+#lembrar-reveal .field label{font-size:12px;font-weight:600}
+#lembrar-reveal .field input,#lembrar-reveal .field select,#lembrar-reveal .field textarea{width:100%;min-width:0;min-height:45px;border:1px solid var(--line);border-radius:8px;background:transparent;padding:11px;font-size:16px}
+#lembrar-reveal .password{display:flex;align-items:center;position:relative}
+#lembrar-reveal .password input{padding-right:44px}
+#lembrar-reveal .password button{position:absolute;right:5px;padding:8px;color:var(--sub)}
+#lembrar-reveal .login-footer{font-size:12px;color:var(--sub);text-align:center;margin-top:17px}
+#lembrar-reveal .back{display:flex;align-items:center;gap:5px;color:var(--sub);font-size:12px;padding:3px 0;margin-bottom:20px}
+#lembrar-reveal .voice-screen{text-align:center}
+#lembrar-reveal .voice-screen h1{font-family:Georgia,serif;font-weight:400;font-size:37px}
+#lembrar-reveal .voice-orbit{height:125px;width:125px;margin:24px auto 17px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
+#lembrar-reveal .voice-orbit button{width:99px;height:99px;border-radius:50%;background:var(--solid);color:var(--inv);display:grid;place-items:center}
+#lembrar-reveal .voice-orbit svg{height:34px;width:34px}
+#lembrar-reveal .wave{display:flex;justify-content:center;align-items:center;gap:4px;height:38px;margin:12px 0}
+#lembrar-reveal .wave i{height:var(--h);width:3px;border-radius:2px;background:var(--accent);opacity:.8}
+#lembrar-reveal .recording .wave i{animation:lemwave .8s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.08s)}
+@keyframes lemwave{to{transform:scaleY(.35)}}
+#lembrar-reveal .transcript{text-align:left;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin:15px 0}
+#lembrar-reveal .transcript textarea{width:100%;border:0;background:none;min-height:75px;resize:vertical;font-size:14px;line-height:1.5}
+#lembrar-reveal .task-preview{padding:17px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:16px 0}
+#lembrar-reveal .two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:9px}
+#lembrar-reveal .calendar{padding:10px 0 18px;border-bottom:1px solid var(--line)}
+#lembrar-reveal .cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+#lembrar-reveal .cal-head button{width:40px;height:40px;display:grid;place-items:center}
+#lembrar-reveal .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+#lembrar-reveal .cal-grid span{font-size:11px;color:var(--sub);text-align:center;padding:7px 0}
+#lembrar-reveal .cal-grid button{font-size:13px;height:36px;border-radius:5px;position:relative}
+#lembrar-reveal .cal-grid button.selected{background:var(--solid);color:var(--inv);font-weight:650}
+#lembrar-reveal .cal-grid button.event:after{content:"";height:4px;width:4px;background:var(--accent);border-radius:50%;position:absolute;bottom:3px;left:calc(50% - 2px)}
+#lembrar-reveal .cal-grid button.selected:after{background:var(--inv)}
+#lembrar-reveal .pair{display:flex;gap:13px;align-items:center;padding:19px 0;border-bottom:1px solid var(--line)}
+#lembrar-reveal .people{display:flex;align-items:center}
+#lembrar-reveal .people .avatar+.avatar{margin-left:-7px;border:2px solid var(--paper)}
+#lembrar-reveal .family-hero{padding:17px 0 20px;border-bottom:1px solid var(--line)}
+#lembrar-reveal .family-hero h2{margin:13px 0 5px}
+#lembrar-reveal .settings{margin:15px 0}
+#lembrar-reveal .settings button{display:flex;align-items:center;gap:12px;text-align:left;width:100%;border-bottom:1px solid var(--line);padding:16px 0;font-size:13px}
+#lembrar-reveal .settings button span{flex:1}
+#lembrar-reveal .empty{text-align:center;padding:24px 0;font-size:13px;color:var(--sub)}
+#lembrar-reveal .notice{background:var(--panel);padding:13px;border-radius:8px;color:var(--sub);font-size:12px;line-height:1.45;margin:14px 0}
+#lembrar-reveal .switch{width:37px;height:21px;border-radius:20px;background:var(--solid);padding:3px}
+#lembrar-reveal .switch:after{content:"";display:block;width:15px;height:15px;border-radius:50%;background:var(--inv);margin-left:16px}
+#lembrar-reveal .switch.off{background:var(--sub)}
+#lembrar-reveal .switch.off:after{margin-left:0}
+@media(max-width:360px){#lembrar-reveal .screen{padding:20px 16px}#lembrar-reveal .task{gap:6px}#lembrar-reveal .chip{font-size:11.5px}#lembrar-reveal .appbar{padding-left:12px;padding-right:12px}#lembrar-reveal .bottom{padding:10px 14px}#lembrar-reveal h1{font-size:32px}}
+@media(prefers-reduced-motion:reduce){#lembrar-reveal .recording .wave i{animation:none}}
+
+
+/* Embedded open-source fonts: Space Grotesk and IBM Plex Sans.
+Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+
+This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+*/
+@font-face{font-family:"Space Grotesk";src:url(/assets/font-890bf3241.woff) format("woff");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url(/assets/font-aaae5351f.woff) format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url(/assets/font-3b39d1079.woff) format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url(/assets/font-39e84e3ea.woff) format("woff");font-weight:700;font-style:normal;font-display:swap}
+#lembrar-reveal{font-family:"IBM Plex Sans",sans-serif}
+#lembrar-reveal h1,#lembrar-reveal h2,#lembrar-reveal .wordmark,#lembrar-reveal .brand,#lembrar-reveal .login-hero h1,#lembrar-reveal .voice-screen h1,#lembrar-reveal .voicecard h2{font-family:"Space Grotesk",sans-serif;font-weight:700}
+#lembrar-reveal h1{font-size:38px;line-height:1.02;letter-spacing:-2.3px}
+#lembrar-reveal h2{font-size:19px;letter-spacing:-.8px}
+#lembrar-reveal .wordmark,#lembrar-reveal .brand{font-size:25px;letter-spacing:-1.9px}
+#lembrar-reveal .login-hero h1{font-size:42px;letter-spacing:-2.7px}
+#lembrar-reveal .voice-screen h1{font-size:37px;letter-spacing:-2.1px}
+#lembrar-reveal .voicecard h2{font-size:23px;line-height:1.18;letter-spacing:-1px}
+#lembrar-reveal .task-title{font-size:14.5px;font-weight:400;letter-spacing:-.12px;line-height:1.36}
+#lembrar-reveal .task-meta,#lembrar-reveal .time{font-size:12px;letter-spacing:0}
+#lembrar-reveal .group-title{font-family:"Space Grotesk",sans-serif;font-weight:700;letter-spacing:-.15px;font-size:12px}
+#lembrar-reveal .chip{font-weight:400;font-size:12.5px;letter-spacing:-.1px}
+#lembrar-reveal .chip.on{font-weight:700}
+#lembrar-reveal .voice-dock{font-weight:700!important}
+#lembrar-reveal .stat strong{font-family:"Space Grotesk",sans-serif;font-weight:700}
+#lembrar-reveal .time,#lembrar-reveal .status{font-variant-numeric:tabular-nums}
+@media(max-width:360px){#lembrar-reveal h1{font-size:34px}#lembrar-reveal .chip{font-size:12px}#lembrar-reveal .task-title{font-size:14px}}
+
+#lembrar-reveal{--ink:#E2E7ED;--sub:#B0BECE;--paper:#10243E;--panel:#203952;--line:#344A63;--accent:#E0A24A;--solid:#E0A24A;--inv:#10243E;color-scheme:dark;color:#E2E7ED}
+#lembrar-reveal .mobile{background:#10243E;border:1px solid #344A63;box-shadow:0 22px 60px #08111c35}
+#lembrar-reveal .appbar{border-bottom-color:#344A63}
+#lembrar-reveal .drawer{background:#10243E}
+#lembrar-reveal .avatar{color:#E2E7ED;background:#253C55;border-color:#566B82}
+#lembrar-reveal .avatar.st{background:#E2E7ED;color:#10243E}
+#lembrar-reveal .voicecard{display:block;position:relative;isolation:isolate;min-height:170px;overflow:hidden;border:0;border-radius:8px;margin-top:22px;padding:20px 17px 19px;background:#203952}
+#lembrar-reveal .voicecard .home-photo{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(90deg,#10243ef5 0%,#10243ee8 42%,#10243e30 100%),none;background-size:cover;background-position:center}
+#lembrar-reveal .voicecard h2{max-width:195px;color:#E2E7ED;font-size:24px;line-height:1.15}
+#lembrar-reveal .voicecard p{color:#E2E7ED;opacity:.85;margin-top:6px}
+#lembrar-reveal .voicecard .capture{display:flex;justify-content:space-between;margin-top:18px;align-items:center}
+#lembrar-reveal .voicecard .capture>button:first-child{font-weight:700;color:#E0A24A;padding:3px 0}
+#lembrar-reveal .voicecard .mic-orb{height:45px;width:45px;background:#E0A24A;color:#10243E;border-radius:50%}
+#lembrar-reveal .mic-orb svg{height:20px;width:20px}
+#lembrar-reveal .login-hero{display:flex;flex-direction:column;position:relative;isolation:isolate;overflow:hidden;border-bottom:0;padding:19px 17px 23px;min-height:236px;border-radius:8px;background:#203952}
+#lembrar-reveal .login-hero .login-photo{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(90deg,#10243ef5,#10243ec7 53%,#10243e44),none;background-size:cover;background-position:center}
+#lembrar-reveal .login-hero .brand{margin-bottom:36px}
+#lembrar-reveal .login-hero h1{font-size:35px;max-width:205px;letter-spacing:-2px;color:#E2E7ED}
+#lembrar-reveal .login-hero p{max-width:215px;color:#E2E7ED;font-size:13px}
+#lembrar-reveal .dot,#lembrar-reveal .dot.orange,#lembrar-reveal .dot.blue,#lembrar-reveal .dot.purple{background:#8EA1B6}
+#lembrar-reveal .check:before{border-color:#A8B9CC}
+#lembrar-reveal .check[aria-pressed="true"]:before{background:#E0A24A;border-color:#E0A24A}
+#lembrar-reveal .primary,#lembrar-reveal .bottom .voice-dock,#lembrar-reveal .mark,#lembrar-reveal .voice-orbit button{background:#E0A24A;color:#10243E}
+#lembrar-reveal .notice{color:#E2E7ED;background:#203952}
+#lembrar-reveal .chips{border-bottom-color:#344A63}
+#lembrar-reveal .task{border-bottom-color:#344A63}
+#lembrar-reveal .task-title{color:#E2E7ED}
+#lembrar-reveal .complete .task-title{color:#B0BECE}
+#lembrar-reveal .cal-grid button.selected{background:#E0A24A;color:#10243E}
+#lembrar-reveal .cal-grid button.selected:after{background:#10243E}
+#lembrar-reveal .wordmark{letter-spacing:-1.5px;font-size:24px}
+
+#lembrar-reveal .mobile{isolation:isolate;min-height:0;background:#10243E}
+#lembrar-reveal .mobile::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(180deg,#10243e1c 0%,#10243e55 38%,#10243e 83%),url(/assets/background-7763ee630.webp);background-size:100% 100%,cover;background-position:center top;opacity:.55}
+#lembrar-reveal .status,#lembrar-reveal .appbar,#lembrar-reveal .screen,#lembrar-reveal .bottom{background:transparent}
+#lembrar-reveal .appbar{border-bottom:1px solid #E2E7ED24}
+#lembrar-reveal .voicecard{display:block;min-height:0;background:none;border:0;border-radius:0;padding:0;margin:30px 0 23px;overflow:visible}
+#lembrar-reveal .voice-action{width:100%;display:flex;align-items:center;gap:13px;text-align:left;padding:0;color:#E2E7ED}
+#lembrar-reveal .voice-action .mic-orb{display:grid;place-items:center;width:57px;height:57px;border-radius:50%;background:#E0A24A;color:#10243E;flex-shrink:0}
+#lembrar-reveal .voice-action .mic-orb svg{width:25px;height:25px}
+#lembrar-reveal .voice-action>.voice-text{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0}
+#lembrar-reveal .voice-text strong{font-family:"Space Grotesk",sans-serif;font-size:18px;letter-spacing:-.6px;font-weight:700;line-height:1.1}
+#lembrar-reveal .voice-text small{font-size:12px;color:#B0BECE;line-height:1.3}
+#lembrar-reveal .voice-action>svg{color:#E0A24A}
+#lembrar-reveal .stats{padding:16px 0 0;border-top:1px solid #E2E7ED24;gap:18px}
+#lembrar-reveal .section{margin-top:27px}
+#lembrar-reveal .login-hero{display:block;min-height:0;background:none;padding:4px 0 25px;border-radius:0;border-bottom:1px solid #E2E7ED24}
+#lembrar-reveal .login-hero .brand{margin-bottom:35px}
+#lembrar-reveal .login-hero h1{font-size:39px;max-width:260px;line-height:1.07}
+#lembrar-reveal .login-hero p{margin-top:12px;max-width:250px}
+#lembrar-reveal .screen.login{padding-top:33px}
+#lembrar-reveal .bottom{background:#10243edf}
+#lembrar-reveal .task,#lembrar-reveal .group-title{border-bottom-color:#E2E7ED24}
+#lembrar-reveal .drawer{background:#10243E}
+#lembrar-reveal .screen[data-screen="home"]{padding-bottom:26px}
+#lembrar-reveal{--auth-art:url(/assets/background-7763ee630.webp)}
+
+#lembrar-reveal .mobile::before{transition:transform .92s cubic-bezier(.2,.75,.1,1),opacity .85s ease;transform:scale(1.03);transform-origin:65% 18%}
+#lembrar-reveal .mobile:has([data-screen="login"]:not([hidden]))::before{opacity:.86;background-image:linear-gradient(180deg,#10243e0a 0%,#10243e55 60%,#10243ee0 100%),var(--auth-art)}
+#lembrar-reveal .mobile.auth-transition::before{transform:scale(1.16) translate(-1%,-3%);opacity:.5!important}
+#lembrar-reveal .screen.login{position:relative;display:flex;flex-direction:column;min-height:577px;padding:26px 23px 25px;isolation:isolate;overflow:hidden}
+#lembrar-reveal .auth-brand{display:flex;align-items:center;gap:10px;transform:translateY(46px);transition:transform .82s cubic-bezier(.18,.8,.15,1);position:relative;z-index:2;width:max-content;max-width:100%}
+#lembrar-reveal .auth-brand .wordmark{font-size:32px;letter-spacing:-2.4px;font-weight:700}
+#lembrar-reveal .auth-mark{display:grid;place-items:center;width:41px;height:41px;color:#10243E;background:#E0A24A;border-radius:11px;transition:transform .8s cubic-bezier(.18,.8,.15,1)}
+#lembrar-reveal .auth-mark svg{width:25px;height:25px}
+#lembrar-reveal .auth-stage{display:grid;grid-template-areas:"stage";position:relative;flex:1;min-height:490px;align-items:stretch}
+#lembrar-reveal .auth-intro,#lembrar-reveal .auth-form{grid-area:stage;min-width:0;transition:opacity .46s ease,transform .8s cubic-bezier(.16,.9,.22,1),visibility .8s;align-self:stretch}
+#lembrar-reveal .auth-intro{display:flex;flex-direction:column;justify-content:flex-end;gap:31px;padding:34px 0 12px;opacity:1;transform:translateY(0);visibility:visible}
+#lembrar-reveal .auth-copy h1{font-size:43px;letter-spacing:-2.5px;line-height:1.03;max-width:290px;color:#E2E7ED}
+#lembrar-reveal .auth-copy p{color:#B0BECE;font-size:15px;line-height:1.55;margin-top:18px}
+#lembrar-reveal .auth-enter{display:flex;align-items:center;justify-content:space-between;gap:9px;width:100%;min-height:56px;background:#E0A24A;color:#10243E;border-radius:9px;padding:10px 12px 10px 16px;font-size:15px;font-weight:700;text-align:left}
+#lembrar-reveal .auth-enter span{width:35px;height:35px;border:1px solid #10243E35;border-radius:6px;display:grid;place-items:center}
+#lembrar-reveal .auth-enter svg{height:20px;width:20px}
+#lembrar-reveal .auth-form{padding:18px 0 0;opacity:0;transform:translateY(106px);visibility:hidden;pointer-events:none}
+#lembrar-reveal .auth-form h1{font-size:33px;line-height:1.1;letter-spacing:-1.6px;margin:10px 0 7px;max-width:280px}
+#lembrar-reveal .auth-form .field{margin:19px 0}
+#lembrar-reveal .auth-form .field input{background:#E2E7ED0A;border-color:#E2E7ED42;border-radius:8px;height:48px}
+#lembrar-reveal .auth-form .field label{font-size:13px;font-weight:400}
+#lembrar-reveal .auth-form .primary{margin-top:8px;min-height:51px}
+#lembrar-reveal .auth-back{display:flex;align-items:center;gap:4px;font-size:12px;min-height:44px;color:#B0BECE;padding:0}
+#lembrar-reveal .auth-open .auth-brand{transform:translateY(0)}
+#lembrar-reveal .auth-open .auth-mark{transform:scale(.91)}
+#lembrar-reveal .auth-open .auth-intro{opacity:0;transform:translateY(-65px);visibility:hidden;pointer-events:none}
+#lembrar-reveal .auth-open .auth-form{opacity:1;transform:translateY(0);visibility:visible;pointer-events:auto}
+@media(max-width:360px){#lembrar-reveal .screen.login{padding:22px 17px 20px;min-height:550px}#lembrar-reveal .auth-copy h1{font-size:38px}#lembrar-reveal .auth-copy p{font-size:14px}#lembrar-reveal .auth-stage{min-height:470px}}
+@media(prefers-reduced-motion:reduce){#lembrar-reveal .auth-brand,#lembrar-reveal .auth-mark,#lembrar-reveal .auth-intro,#lembrar-reveal .auth-form,#lembrar-reveal .mobile::before{transition:none!important}}
+
+#lembrar-reveal .opening-reveal{position:absolute;inset:0;z-index:20;overflow:hidden;isolation:isolate;display:grid;place-items:center;background:#10243E;pointer-events:none}
+#lembrar-reveal .opening-reveal::before{content:"";position:absolute;inset:-12%;z-index:-1;background-image:linear-gradient(155deg,#10243e1a,#10243e80 78%),var(--auth-art);background-size:cover;background-position:center;transform:scale(1.15)}
+#lembrar-reveal .opening-brand{display:flex;align-items:center;gap:12px;position:relative;transform-origin:center}
+#lembrar-reveal .opening-mark{display:grid;place-items:center;width:54px;height:54px;border-radius:13px;background:#E0A24A;color:#10243E}
+#lembrar-reveal .opening-mark svg{width:32px;height:32px}
+#lembrar-reveal .opening-word{font-family:"Space Grotesk",sans-serif;color:#E2E7ED;font-size:40px;line-height:1;font-weight:700;letter-spacing:-3px}
+#lembrar-reveal .opening-word em{font-style:normal;color:#E0A24A}
+#lembrar-reveal .opening-shine{position:absolute;width:210%;height:2px;left:-50%;top:66%;transform:rotate(-25deg);background:linear-gradient(90deg,transparent,#E0A24A9C,transparent);opacity:0}
+#lembrar-reveal .opening-playing .opening-reveal{animation:lembrar-peel 3.5s cubic-bezier(.55,.03,.16,1) both}
+#lembrar-reveal .opening-playing .opening-reveal::before{animation:lembrar-glass 3.5s cubic-bezier(.22,.8,.2,1) both}
+#lembrar-reveal .opening-playing .opening-brand{animation:lembrar-brand-rise 3.5s cubic-bezier(.2,.8,.2,1) both}
+#lembrar-reveal .opening-playing .opening-shine{animation:lembrar-shine 3.5s ease both}
+#lembrar-reveal .opening-playing .auth-form{animation:lembrar-form-in 3.5s cubic-bezier(.2,.75,.1,1) both}
+#lembrar-reveal .opening-playing .auth-brand{animation:lembrar-header-in 3.5s cubic-bezier(.2,.75,.1,1) both}
+@keyframes lembrar-peel{0%,38%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);opacity:1}58%{clip-path:polygon(0 0,100% 0,100% 46%,0 76%);opacity:1}85%{clip-path:polygon(0 0,100% 0,100% 0,0 5%);opacity:1}100%{clip-path:polygon(0 0,100% 0,100% 0,0 0);opacity:0}}
+@keyframes lembrar-glass{0%{transform:scale(1.4) translate(7%,3%)}55%,100%{transform:scale(1) translate(-4%,-3%)}}
+@keyframes lembrar-brand-rise{0%{transform:translateY(16px) scale(.85);opacity:0}19%,40%{transform:translateY(0) scale(1);opacity:1}68%{transform:translateY(-160px) scale(.73);opacity:1}80%,100%{transform:translateY(-205px) scale(.62);opacity:0}}
+@keyframes lembrar-shine{0%,32%{transform:translateY(80px) rotate(-25deg);opacity:0}42%{opacity:.85}72%,100%{transform:translateY(-320px) rotate(-25deg);opacity:0}}
+@keyframes lembrar-form-in{0%,38%{transform:translateY(130px);opacity:0}65%{opacity:1}100%{transform:translateY(0);opacity:1}}
+@keyframes lembrar-header-in{0%,43%{transform:translateY(42px);opacity:0}85%,100%{transform:translateY(0);opacity:1}}
+#lembrar-reveal .auth-back{color:#E0A24A;gap:7px}
+@media(prefers-reduced-motion:reduce){#lembrar-reveal .opening-reveal{display:none!important}#lembrar-reveal .opening-playing .auth-form,#lembrar-reveal .opening-playing .auth-brand{animation:none}}
+
+html,body{margin:0;min-height:100%;background:#10243E;color:#E2E7ED;color-scheme:dark}
+body{font-family:"IBM Plex Sans",sans-serif}
+#lembrar-reveal .preview{display:flex;justify-content:center;min-height:100svh;padding:0;background:#10243E}
+#lembrar-reveal .mobile{width:100%;max-width:520px;min-height:100svh;border:0;border-radius:0;box-shadow:none;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+#lembrar-reveal .mobile::before{background-size:100% 100%,cover}
+#lembrar-reveal .screen{padding:26px 24px 24px}
+#lembrar-reveal .screen.login{min-height:calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom));padding-top:38px}
+#lembrar-reveal .auth-stage{min-height:480px}
+#lembrar-reveal .appbar{position:sticky;top:env(safe-area-inset-top);z-index:8;background:#10243eed;backdrop-filter:blur(12px)}
+#lembrar-reveal .drawer{top:65px}
+#lembrar-reveal .bottom{position:sticky;bottom:env(safe-area-inset-bottom);z-index:4;margin-top:auto}
+#lembrar-reveal .task .task-info button{padding:0;text-align:left;width:100%;color:#E2E7ED;min-height:22px}
+#lembrar-reveal .task{align-items:center}
+#lembrar-reveal .check{height:44px;width:28px;align-self:center}
+#lembrar-reveal .check:before{top:12px;left:3px}
+#lembrar-reveal .check svg{top:14px;left:5px}
+#lembrar-reveal .task-title{font-size:15px}
+#lembrar-reveal .notice.error{border-left:3px solid #eaa197;color:#ffe1dc}
+#lembrar-reveal .notice.success{border-left:3px solid #E0A24A;color:#E2E7ED}
+#lembrar-reveal .global-notice{position:relative;margin:0 24px 14px;z-index:9}
+#lembrar-reveal button:disabled{opacity:.55;cursor:not-allowed}
+#lembrar-reveal .field select,#lembrar-reveal .field input{max-width:100%}
+#lembrar-reveal .family-tools{padding:12px 0 6px;border-bottom:1px solid #344A63}
+#lembrar-reveal .family-tools .field{margin-top:10px}
+#lembrar-reveal .family-tools .primary{margin:9px 0}
+#lembrar-reveal .invite-code{word-break:break-all;font-size:14px;font-family:monospace;color:#E0A24A;margin-top:8px}
+#lembrar-reveal .button-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+#lembrar-reveal .dialog{background:#10243E;color:#E2E7ED;border:1px solid #344A63;border-radius:14px;width:min(92%,460px);padding:23px;max-height:90svh;overflow:auto}
+#lembrar-reveal .dialog::backdrop{background:#05111bc0;backdrop-filter:blur(4px)}
+#lembrar-reveal .danger{color:#efafa3;border-color:#8a5a56}
+#lembrar-reveal .loading{opacity:.7}
+#lembrar-reveal .auth-login-info{margin-top:6px;color:#B0BECE;font-size:12px}
+#lembrar-reveal .voice-follow{margin-top:10px}
+#lembrar-reveal .status{display:none}
+@media(min-width:700px){#lembrar-reveal .mobile{max-width:470px;min-height:calc(100svh - 30px);margin:15px 0;border:1px solid #344A63;border-radius:20px;overflow:clip;box-shadow:0 22px 60px #0713219c}html,body,#lembrar-reveal .preview{background:#0b1a2c}#lembrar-reveal .screen.login{min-height:calc(100svh - 32px)}}
+@media(max-width:360px){#lembrar-reveal .screen{padding:20px 16px}#lembrar-reveal .global-notice{margin-left:16px;margin-right:16px}}
+
+
+/* Floating Lembrar navigation: translucent navy glass, warm active accent. */
+#lembrar-reveal .appbar{display:flex;justify-content:space-between;min-height:64px;padding:9px 24px;gap:16px}
+#lembrar-reveal .appbar .wordmark{text-align:left}
+#lembrar-reveal .header-voice{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid #E2E7ED38;color:#E0A24A;background:#E2E7ED0A}
+#lembrar-reveal .header-voice svg{width:21px;height:21px}
+#lembrar-reveal .mobile.has-dock .screen{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+#lembrar-reveal .glass-dock{--selected:0;--inset:6px;position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:12;width:min(calc(100% - 24px),496px);padding:var(--inset);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;min-height:70px;border-radius:40px;border:1px solid #e2e7ed3d;background:linear-gradient(155deg,#c5d7ed25 0%,#6f87a315 46%,#10243e85 100%),#10243eab;box-shadow:0 12px 30px #06111e70,inset 0 1px 1px #e2e7ed32,inset 0 -1px 1px #e2e7ed14;-webkit-backdrop-filter:blur(25px) saturate(160%);backdrop-filter:blur(25px) saturate(160%);isolation:isolate}
+#lembrar-reveal .dock-selection{position:absolute;z-index:-1;top:var(--inset);bottom:var(--inset);left:var(--inset);width:calc((100% - 2 * var(--inset))/5);transform:translateX(calc(100% * var(--selected)));border-radius:28px;background:linear-gradient(165deg,#e0a24a30,#e0a24a0b 70%),#10243e66;border:1px solid #e0a24a48;box-shadow:inset 0 1px 0 #e0a24a26,0 3px 10px #08132130;transition:transform .38s cubic-bezier(.22,.78,.21,1)}
+#lembrar-reveal .dock-tab{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;min-height:56px;padding:4px 0;border-radius:28px;color:#c9d4e1;white-space:nowrap;font-size:10.5px;font-weight:500;letter-spacing:-.12px;line-height:1.2;transition:color .2s ease,transform .15s ease}
+#lembrar-reveal .dock-tab svg{width:24px;height:24px;stroke-width:1.75}
+#lembrar-reveal .dock-tab[aria-current="page"]{color:#E0A24A;font-weight:650}
+#lembrar-reveal .dock-tab:active{transform:scale(.94)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#lembrar-reveal .glass-dock{background:#223b55f5}}
+@media(max-width:360px){#lembrar-reveal .glass-dock{width:calc(100% - 16px)}#lembrar-reveal .dock-tab{font-size:10px}#lembrar-reveal .dock-tab svg{width:22px;height:22px}#lembrar-reveal .appbar{padding-left:16px;padding-right:16px}}
+@media(min-width:700px){#lembrar-reveal .glass-dock{width:444px;bottom:calc(27px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){#lembrar-reveal .dock-selection,#lembrar-reveal .dock-tab{transition:none}}
