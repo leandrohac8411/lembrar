@@ -534,3 +534,10 @@ body{font-family:"IBM Plex Sans",sans-serif}
 #lembrar-reveal .auth-form .login-footer{margin-top:18px;color:#8EA1B6}
 @media(max-width:360px){#lembrar-reveal .screen.login{padding:24px 20px 20px}#lembrar-reveal .auth-form .auth-title{font-size:58px}#lembrar-reveal .auth-tagline{margin-bottom:26px}}
 @media(min-width:700px){#lembrar-reveal .screen.login{padding:36px 40px 34px}}
+/* Safe area: the app bar itself covers the status-bar area (installed iPhone app), instead of padding the whole page and offsetting the sticky bar a second time. */
+#lembrar-reveal .mobile{overflow:clip;padding-top:0}
+#lembrar-reveal .appbar{top:0;padding-top:calc(9px + env(safe-area-inset-top));min-height:calc(64px + env(safe-area-inset-top))}
+#lembrar-reveal .screen.login{padding-top:calc(30px + env(safe-area-inset-top));min-height:calc(100svh - env(safe-area-inset-bottom))}
+#lembrar-reveal .global-notice{position:fixed;top:calc(env(safe-area-inset-top) + 74px);left:50%;transform:translateX(-50%);width:min(calc(100% - 32px),488px);margin:0;z-index:30;box-shadow:0 12px 32px #05111b80}
+@media(max-width:360px){#lembrar-reveal .screen.login{padding-top:calc(24px + env(safe-area-inset-top))}#lembrar-reveal .global-notice{margin:0}}
+@media(min-width:700px){#lembrar-reveal .screen.login{padding-top:36px;min-height:calc(100svh - 32px)}#lembrar-reveal .global-notice{top:89px}}
