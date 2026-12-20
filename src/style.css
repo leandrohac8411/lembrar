@@ -547,3 +547,17 @@ body{font-family:"IBM Plex Sans",sans-serif}
 #lembrar-reveal .glass-dock::after{content:"";position:absolute;inset:1px;z-index:-2;border-radius:inherit;background:radial-gradient(120% 95% at 50% -35%,#ffffff1f,#ffffff00 62%);pointer-events:none}
 #lembrar-reveal .dock-selection{background:linear-gradient(180deg,#e0a24a2b,#e0a24a0d),#ffffff0a;border-color:#e0a24a52;box-shadow:inset 0 1px 0 #ffffff2e,0 4px 14px #0813213d}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#lembrar-reveal .glass-dock{background:#223b55f5}}
+/* Task details + dictation */
+#lembrar-reveal .field-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#lembrar-reveal .dictate{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:17px;border:1px solid #E0A24A66;color:#E0A24A;font-size:13px;font-weight:600}
+#lembrar-reveal .dictate svg{width:15px;height:15px}
+#lembrar-reveal .dictate.on{background:#E0A24A;color:#10243E;border-color:#E0A24A}
+#lembrar-reveal .dictate:disabled{opacity:.7}
+#lembrar-reveal .dialog textarea{min-height:92px;line-height:1.45;resize:vertical;color:#E2E7ED;border-color:#344A63}
+#lembrar-reveal .dictate-msg{font-size:12px;color:#B0BECE;margin:2px 0 0}
+#lembrar-reveal .note-flag{width:13px;height:13px;margin-left:6px;vertical-align:-2px;color:#8EA1B6}
+/* iOS Safari gives native date/time inputs their own minimum width and centered text; make them fit their column like the other fields. */
+#lembrar-reveal input[type="date"],#lembrar-reveal input[type="time"]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%;text-align:left;color:#E2E7ED;background-color:transparent;line-height:normal}
+#lembrar-reveal input[type="date"]::-webkit-date-and-time-value,#lembrar-reveal input[type="time"]::-webkit-date-and-time-value{text-align:left;margin:0}
+#lembrar-reveal .two .field{min-width:0}
+#lembrar-reveal input[type="date"]::-webkit-calendar-picker-indicator,#lembrar-reveal input[type="time"]::-webkit-calendar-picker-indicator{opacity:.7;cursor:pointer}

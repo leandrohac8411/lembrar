@@ -1,7 +1,7 @@
 import './style.css';
 import {createClient} from '@supabase/supabase-js';
-import {createIcons, ArrowRight, ArrowUpRight, AudioLines, Bell, CalendarDays, Check, ChevronLeft, ChevronRight, Eye, House, ListChecks, LockKeyhole, LogOut, Menu, Mic, Plus, Search, Settings, ShieldCheck, Sparkles, Square, Users, UsersRound, Volume2} from 'lucide';
-const icons={ArrowRight,ArrowUpRight,AudioLines,Bell,CalendarDays,Check,ChevronLeft,ChevronRight,Eye,House,ListChecks,LockKeyhole,LogOut,Menu,Mic,Plus,Search,Settings,ShieldCheck,Sparkles,Square,Users,UsersRound,Volume2};
+import {createIcons, AlignLeft, ArrowRight, ArrowUpRight, AudioLines, Bell, CalendarDays, Check, ChevronLeft, ChevronRight, Eye, House, ListChecks, LockKeyhole, LogOut, Menu, Mic, Plus, Search, Settings, ShieldCheck, Sparkles, Square, Users, UsersRound, Volume2} from 'lucide';
+const icons={AlignLeft,ArrowRight,ArrowUpRight,AudioLines,Bell,CalendarDays,Check,ChevronLeft,ChevronRight,Eye,House,ListChecks,LockKeyhole,LogOut,Menu,Mic,Plus,Search,Settings,ShieldCheck,Sparkles,Square,Users,UsersRound,Volume2};
 import {localDate,localTime,dateKey,formatDate,cap,initials,normalize,parts,toIso,dateLabel,groupTasks} from './model.js';
 
 const root=document.getElementById('lembrar-reveal');
@@ -66,7 +66,7 @@ function updateNames(){
 function item(t){
  const p=parts(t.scheduled_at);const color=({'Funny Bee':'orange','IPEDF':'blue','BJJ Core':'purple'})[t.category]||'';
  const kind=t.kind==='event'?'Compromisso':t.kind==='idea'?'Ideia':'';
- return '<div class="task '+(t.done?'complete':'')+'"><button class="check cursor-interaction" data-check="'+esc(t.id)+'" aria-label="'+(t.done?'Reabrir':'Concluir')+' tarefa" aria-pressed="'+t.done+'">'+(t.done?'<i data-lucide="check"></i>':'')+'</button><div class="task-info"><button class="task-title cursor-interaction" data-edit="'+esc(t.id)+'">'+esc(t.title)+'</button><div class="task-meta"><span class="dot '+color+'"></span>'+esc(t.category)+(kind?' · '+kind:'')+(t.family_id?' · '+esc(nameOf(t.assigned_to)):'')+'</div></div><span class="time">'+esc(p.time||'Sem data')+'</span></div>';
+ return '<div class="task '+(t.done?'complete':'')+'"><button class="check cursor-interaction" data-check="'+esc(t.id)+'" aria-label="'+(t.done?'Reabrir':'Concluir')+' tarefa" aria-pressed="'+t.done+'">'+(t.done?'<i data-lucide="check"></i>':'')+'</button><div class="task-info"><button class="task-title cursor-interaction" data-edit="'+esc(t.id)+'">'+esc(t.title)+'</button><div class="task-meta"><span class="dot '+color+'"></span>'+esc(t.category)+(kind?' · '+kind:'')+(t.family_id?' · '+esc(nameOf(t.assigned_to)):'')+(t.notes?'<i data-lucide="align-left" class="note-flag" aria-label="Tem detalhes"></i>':'')+'</div></div><span class="time">'+esc(p.time||'Sem data')+'</span></div>';
 }
 function list(id,arr){$(id).innerHTML=arr.length?arr.map(item).join(''):'<div class="empty">Nenhuma tarefa por aqui.</div>';}
 function grouped(arr){const g=groupTasks(arr);$('#lem-all-tasks').innerHTML=arr.length?[...g].map(([d,rows])=>'<div class="group-title"><span>'+esc(dateLabel(d))+'</span><span>'+rows.length+'</span></div>'+rows.map(item).join('')).join(''):'<div class="empty">Nenhuma tarefa por aqui.</div>';}
@@ -107,7 +107,7 @@ async function onSession(session,event){
   try{await reload();go(event==='PASSWORD_RECOVERY'?'profile':new URLSearchParams(location.search).get('view')==='tasks'?'tasks':'home');if(event!=='PASSWORD_RECOVERY')askName();if(event==='PASSWORD_RECOVERY'){$('#lem-security').hidden=false;notify('Defina uma nova senha abaixo.','success',true);$('#lem-new-pass').focus();}await syncPushState();}catch(e){fail(e);go('home');}
  }
 }
-function clearPrivateData(){user=null;profile=null;family=null;members=[];tasks=[];queue=[];loadSerial++;['#lem-home-tasks','#lem-all-tasks','#lem-family-tasks','#lem-agenda-tasks','#lem-family-filter'].forEach(id=>$(id).replaceChildren());['#lem-transcript','#lem-review-title-input','#lem-follow-text','#lem-edit-title','#lem-edit-category','#lem-name','#lem-new-pass','#lem-invite-input'].forEach(id=>$(id).value='');$('#lem-invite-code').textContent='';if($('#lem-edit').open)$('#lem-edit').close();if($('#lem-welcome').open)$('#lem-welcome').close();}
+function clearPrivateData(){user=null;profile=null;family=null;members=[];tasks=[];queue=[];loadSerial++;['#lem-home-tasks','#lem-all-tasks','#lem-family-tasks','#lem-agenda-tasks','#lem-family-filter'].forEach(id=>$(id).replaceChildren());['#lem-transcript','#lem-review-title-input','#lem-follow-text','#lem-edit-title','#lem-edit-category','#lem-edit-notes','#lem-name','#lem-new-pass','#lem-invite-input'].forEach(id=>$(id).value='');$('#lem-invite-code').textContent='';if($('#lem-edit').open)$('#lem-edit').close();if($('#lem-welcome').open)$('#lem-welcome').close();}
 // Accounts created without a name get the e-mail prefix; ask once and remember it in the account metadata.
 function askName(){if(!user||user.user_metadata?.name)return;const d=$('#lem-welcome');$('#lem-welcome-name').value='';if(!d.open)d.showModal();iconsRefresh();$('#lem-welcome-name').focus();}
 async function saveName(n){check(await db.from('profiles').update({name:n}).eq('id',user.id));check(await db.auth.updateUser({data:{name:n}}));await reload();}
@@ -169,7 +169,7 @@ async function save(later){
    qi++;if(qi<queue.length)review();else{$('#lem-review').hidden=true;$('#lem-saved').hidden=false;familyCapture=false;speak('Tudo anotado!');}await reload();
  }catch(e){fail(e)}finally{setBusy(false)}
 }
-function openEdit(id){const t=tasks.find(x=>x.id===id);if(!t)return;editId=id;const p=parts(t.scheduled_at);$('#lem-edit-title').value=t.title;$('#lem-edit-category').value=t.category;$('#lem-edit-date').value=p.date;$('#lem-edit-time').value=p.time;ownerOptions($('#lem-edit-owner'),t.assigned_to,Boolean(t.family_id));$('#lem-edit-owner').disabled=!t.family_id;$('#lem-edit').showModal();}
+function openEdit(id){const t=tasks.find(x=>x.id===id);if(!t)return;editId=id;const p=parts(t.scheduled_at);$('#lem-edit-title').value=t.title;$('#lem-edit-category').value=t.category;$('#lem-edit-notes').value=t.notes||'';dictMsg();$('#lem-edit-date').value=p.date;$('#lem-edit-time').value=p.time;ownerOptions($('#lem-edit-owner'),t.assigned_to,Boolean(t.family_id));$('#lem-edit-owner').disabled=!t.family_id;$('#lem-edit').showModal();}
 async function updateTask(id,changes){check(await db.from('tasks').update(changes).eq('id',id));await reload();}
 async function familyAction(action,args={}){try{check(await db.rpc(action,args));await reload();notify('Espaço familiar atualizado.','success');}catch(e){fail(e);}}
 function switchState(id,on){const b=$(id);b.setAttribute('aria-pressed',String(on));b.querySelector('.switch').classList.toggle('off',!on);}
@@ -212,7 +212,38 @@ $('#lem-family-join').onclick=()=>{const code=$('#lem-invite-input').value.trim(
 $('#lem-rotate-invite').onclick=()=>familyAction('rotate_family_invite');
 $('#lem-copy-invite').onclick=async()=>{try{await navigator.clipboard.writeText(family.invite_code);notify('Código copiado.','success');}catch(e){fail(e)}};
 $('#lem-edit-cancel').onclick=()=>$('#lem-edit').close();
-$('#lem-edit-form').addEventListener('submit',async e=>{e.preventDefault();try{const title=$('#lem-edit-title').value.trim();if(!title)throw Error('Informe um título.');await updateTask(editId,{title,category:$('#lem-edit-category').value.trim()||'Pessoal',scheduled_at:toIso($('#lem-edit-date').value,$('#lem-edit-time').value),assigned_to:$('#lem-edit-owner').value});$('#lem-edit').close();}catch(e){fail(e)}});
+// Dictation for task details: records once, transcribes with the same voice API and appends to the text.
+let dictRec=null;
+function dictateLabel(t,icon='mic'){const b=$('#lem-edit-dictate');b.innerHTML='<i data-lucide="'+icon+'"></i><span>'+t+'</span>';b.classList.toggle('on',icon==='square');iconsRefresh();}
+function stopDictation(cancel=false){if(dictRec&&dictRec.state!=='inactive'){dictRec._cancel=cancel;dictRec.stop();}}
+function dictMsg(m=''){const n=$('#lem-edit-dictate-msg');n.textContent=m;n.hidden=!m;}
+async function dictate(){
+ dictMsg();
+ if(dictRec&&dictRec.state==='recording'){stopDictation();return;}
+ if(dictRec)return;
+ if(!navigator.mediaDevices?.getUserMedia||typeof MediaRecorder==='undefined'){dictMsg('Microfone indisponível. Digite os detalhes.');return;}
+ let stream;
+ try{stream=await navigator.mediaDevices.getUserMedia({audio:true});}catch{dictMsg('Não foi possível acessar o microfone. Verifique a permissão no navegador.');return;}
+ if(!$('#lem-edit').open){stream.getTracks().forEach(t=>t.stop());return;}
+ const mime=['audio/webm;codecs=opus','audio/mp4','audio/webm','audio/ogg;codecs=opus'].find(x=>MediaRecorder.isTypeSupported(x));
+ const r=new MediaRecorder(stream,mime?{mimeType:mime,audioBitsPerSecond:64000}:{audioBitsPerSecond:64000});dictRec=r;const chunks=[];const editing=editId;
+ const limit=setTimeout(()=>stopDictation(),60000);
+ r.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+ r.onstop=async()=>{clearTimeout(limit);stream.getTracks().forEach(t=>t.stop());
+  if(r._cancel||!$('#lem-edit').open||editId!==editing){dictRec=null;dictateLabel('Ditar');return;}
+  const blob=new Blob(chunks,{type:r.mimeType||mime||'audio/webm'});
+  if(blob.size<64||blob.size>2800000){dictRec=null;dictateLabel('Ditar');dictMsg(blob.size<64?'Não houve áudio suficiente.':'Áudio muito grande. Grave uma mensagem menor.');return;}
+  dictateLabel('Transcrevendo…','audio-lines');dictMsg();$('#lem-edit-dictate').disabled=true;
+  try{const out=await api('transcribe',{audio:await asBase64(blob),mime:blob.type});if(!out.text)throw Error('Não consegui reconhecer a fala.');
+   if($('#lem-edit').open&&editId===editing){const box=$('#lem-edit-notes');box.value=(box.value.trim()?box.value.trim()+'\n':'')+out.text;box.value=box.value.slice(0,2000);box.focus();}
+  }catch(e){dictMsg(e?.message||'Não foi possível transcrever. Tente novamente.')}
+  finally{dictRec=null;$('#lem-edit-dictate').disabled=false;dictateLabel('Ditar');}
+ };
+ r.start();dictateLabel('Parar','square');dictMsg('Ouvindo… toque em Parar quando terminar.');
+}
+$('#lem-edit-dictate').onclick=dictate;
+$('#lem-edit').addEventListener('close',()=>stopDictation(true));
+$('#lem-edit-form').addEventListener('submit',async e=>{e.preventDefault();try{const title=$('#lem-edit-title').value.trim();if(!title)throw Error('Informe um título.');const changes={title,category:$('#lem-edit-category').value.trim()||'Pessoal',scheduled_at:toIso($('#lem-edit-date').value,$('#lem-edit-time').value),assigned_to:$('#lem-edit-owner').value};const notes=$('#lem-edit-notes').value.trim().slice(0,2000)||null;if(notes!==(tasks.find(x=>x.id===editId)?.notes||null))changes.notes=notes;stopDictation(true);await updateTask(editId,changes);$('#lem-edit').close();}catch(e){fail(e)}});
 $('#lem-edit-delete').onclick=async()=>{if(!confirm('Excluir definitivamente esta tarefa?'))return;try{check(await db.from('tasks').delete().eq('id',editId));$('#lem-edit').close();await reload();}catch(e){fail(e)}};
 $('#lem-welcome-form').addEventListener('submit',async e=>{e.preventDefault();const submit=e.currentTarget.querySelector('[type=submit]');try{const n=$('#lem-welcome-name').value.trim();if(!n)throw Error('Informe seu nome.');submit.disabled=true;await saveName(n);$('#lem-welcome').close();notify('Prazer, '+n.split(/\s+/)[0]+'!','success');}catch(e){fail(e)}finally{submit.disabled=false}});
 $('#lem-secure').onclick=()=>$('#lem-security').hidden=!$('#lem-security').hidden;
