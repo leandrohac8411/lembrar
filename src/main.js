@@ -104,10 +104,13 @@ async function onSession(session,event){
  if(!session?.user){clearPrivateData();if(screen!=='login')go('login');return;}
  const changed=user?.id!==session.user.id;user=session.user;
  if(changed||event==='PASSWORD_RECOVERY'){
-  try{await reload();go(event==='PASSWORD_RECOVERY'?'profile':new URLSearchParams(location.search).get('view')==='tasks'?'tasks':'home');if(event==='PASSWORD_RECOVERY'){$('#lem-security').hidden=false;notify('Defina uma nova senha abaixo.','success',true);$('#lem-new-pass').focus();}await syncPushState();}catch(e){fail(e);go('home');}
+  try{await reload();go(event==='PASSWORD_RECOVERY'?'profile':new URLSearchParams(location.search).get('view')==='tasks'?'tasks':'home');if(event!=='PASSWORD_RECOVERY')askName();if(event==='PASSWORD_RECOVERY'){$('#lem-security').hidden=false;notify('Defina uma nova senha abaixo.','success',true);$('#lem-new-pass').focus();}await syncPushState();}catch(e){fail(e);go('home');}
  }
 }
-function clearPrivateData(){user=null;profile=null;family=null;members=[];tasks=[];queue=[];loadSerial++;['#lem-home-tasks','#lem-all-tasks','#lem-family-tasks','#lem-agenda-tasks','#lem-family-filter'].forEach(id=>$(id).replaceChildren());['#lem-transcript','#lem-review-title-input','#lem-follow-text','#lem-edit-title','#lem-edit-category','#lem-name','#lem-new-pass','#lem-invite-input'].forEach(id=>$(id).value='');$('#lem-invite-code').textContent='';if($('#lem-edit').open)$('#lem-edit').close();}
+function clearPrivateData(){user=null;profile=null;family=null;members=[];tasks=[];queue=[];loadSerial++;['#lem-home-tasks','#lem-all-tasks','#lem-family-tasks','#lem-agenda-tasks','#lem-family-filter'].forEach(id=>$(id).replaceChildren());['#lem-transcript','#lem-review-title-input','#lem-follow-text','#lem-edit-title','#lem-edit-category','#lem-name','#lem-new-pass','#lem-invite-input'].forEach(id=>$(id).value='');$('#lem-invite-code').textContent='';if($('#lem-edit').open)$('#lem-edit').close();if($('#lem-welcome').open)$('#lem-welcome').close();}
+// Accounts created without a name get the e-mail prefix; ask once and remember it in the account metadata.
+function askName(){if(!user||user.user_metadata?.name)return;const d=$('#lem-welcome');$('#lem-welcome-name').value='';if(!d.open)d.showModal();iconsRefresh();$('#lem-welcome-name').focus();}
+async function saveName(n){check(await db.from('profiles').update({name:n}).eq('id',user.id));check(await db.auth.updateUser({data:{name:n}}));await reload();}
 async function signOut(all=false){
  if(!db)return;
  try{await disablePush();}catch{try{const reg=await navigator.serviceWorker.getRegistration();await(await reg?.pushManager.getSubscription())?.unsubscribe()}catch{}}
@@ -211,8 +214,9 @@ $('#lem-copy-invite').onclick=async()=>{try{await navigator.clipboard.writeText(
 $('#lem-edit-cancel').onclick=()=>$('#lem-edit').close();
 $('#lem-edit-form').addEventListener('submit',async e=>{e.preventDefault();try{const title=$('#lem-edit-title').value.trim();if(!title)throw Error('Informe um título.');await updateTask(editId,{title,category:$('#lem-edit-category').value.trim()||'Pessoal',scheduled_at:toIso($('#lem-edit-date').value,$('#lem-edit-time').value),assigned_to:$('#lem-edit-owner').value});$('#lem-edit').close();}catch(e){fail(e)}});
 $('#lem-edit-delete').onclick=async()=>{if(!confirm('Excluir definitivamente esta tarefa?'))return;try{check(await db.from('tasks').delete().eq('id',editId));$('#lem-edit').close();await reload();}catch(e){fail(e)}};
+$('#lem-welcome-form').addEventListener('submit',async e=>{e.preventDefault();const submit=e.currentTarget.querySelector('[type=submit]');try{const n=$('#lem-welcome-name').value.trim();if(!n)throw Error('Informe seu nome.');submit.disabled=true;await saveName(n);$('#lem-welcome').close();notify('Prazer, '+n.split(/\s+/)[0]+'!','success');}catch(e){fail(e)}finally{submit.disabled=false}});
 $('#lem-secure').onclick=()=>$('#lem-security').hidden=!$('#lem-security').hidden;
-$('#lem-save-name').onclick=async()=>{try{const n=$('#lem-name').value.trim();if(!n)throw Error('Informe seu nome.');check(await db.from('profiles').update({name:n}).eq('id',user.id));await reload();notify('Nome salvo.','success');}catch(e){fail(e)}};
+$('#lem-save-name').onclick=async()=>{try{const n=$('#lem-name').value.trim();if(!n)throw Error('Informe seu nome.');await saveName(n);notify('Nome salvo.','success');}catch(e){fail(e)}};
 $('#lem-change-pass').onclick=async()=>{try{const password=$('#lem-new-pass').value;if(password.length<8)throw Error('Use pelo menos 8 caracteres.');check(await db.auth.updateUser({password}));$('#lem-new-pass').value='';notify('Senha atualizada.','success');}catch(e){fail(e)}};
 $('#lem-signout-all').onclick=()=>{if(confirm('Encerrar as sessões de todos os aparelhos?'))signOut(true)};
 $('#lem-alert-toggle').onclick=async()=>{try{if($('#lem-alert-toggle').getAttribute('aria-pressed')==='true'){await disablePush();notify('Notificações desativadas.','success')}else await enablePush();}catch(e){fail(e)}};
