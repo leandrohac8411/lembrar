@@ -13,7 +13,7 @@ test('Postgres schema: separate private tasks, family assignments, quota and rem
    create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;
    grant execute on function auth.uid() to authenticated,service_role;`);
   await db.exec(await readFile(new URL('../supabase/001_schema.sql',import.meta.url),'utf8'));
-  const notesSql=await readFile(new URL('../supabase/003_task_notes.sql',import.meta.url),'utf8');await db.exec(notesSql);await db.exec(notesSql);
+  const notesSql=await readFile(new URL('../supabase/003_task_notes.sql',import.meta.url),'utf8');await db.exec(notesSql);await db.exec(notesSql);const itemsSql=await readFile(new URL('../supabase/004_task_items.sql',import.meta.url),'utf8');
   await db.query("insert into auth.users(id,email) values ($1,'a@example.test'),($2,'b@example.test'),($3,'c@example.test')",[A,B,C]);
   const as=async id=>{await db.exec('reset role; set role authenticated;');await db.query("select set_config('request.jwt.claim.sub',$1,false)",[id]);};
   await as(A);
@@ -28,6 +28,11 @@ test('Postgres schema: separate private tasks, family assignments, quota and rem
   await as(A);assert.equal((await db.query('select count(*)::int n from public.tasks')).rows[0].n,2);
   await db.query("update public.tasks set notes='Levar documentos' where title='Privada A'");assert.equal((await db.query("select notes from public.tasks where title='Privada A'")).rows[0].notes,'Levar documentos');
   await assert.rejects(()=>db.query('update public.tasks set notes=repeat($1,2001)',['x']));
+  await db.query("update public.tasks set notes=$1 where title='Privada A'",['Levar documentos\n\n  Ligar antes  ']);
+  await db.exec('reset role;');await db.exec(itemsSql);await db.exec(itemsSql);await as(A);
+  assert.deepEqual((await db.query("select items from public.tasks where title='Privada A'")).rows[0].items,[{text:'Levar documentos',done:false},{text:'Ligar antes',done:false}]);
+  await db.query("update public.tasks set items=$1 where title='Privada A'",[JSON.stringify([{text:'Feito',done:true}])]);
+  await assert.rejects(()=>db.query("update public.tasks set items='{}'::jsonb where title='Privada A'"));
   await db.query("insert into public.push_subscriptions(user_id,endpoint,subscription) values($1,'https://fcm.googleapis.com/fcm/send/test','{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/test\"}')",[A]);
   assert.equal((await db.query('select public.consume_ai_quota(1) as allowed')).rows[0].allowed,true);
   assert.equal((await db.query('select public.consume_ai_quota(1) as allowed')).rows[0].allowed,false);

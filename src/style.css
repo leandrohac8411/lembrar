@@ -581,3 +581,42 @@ body{font-family:"IBM Plex Sans",sans-serif}
 @keyframes lem-rec-idle{from{transform:scaleY(.14)}to{transform:scaleY(.62)}}
 @keyframes lem-orb{from{transform:scale(.82);opacity:.85}to{transform:scale(1.5);opacity:0}}
 @media(prefers-reduced-motion:reduce){#lembrar-reveal .rec-dot,#lembrar-reveal .rec-wave i,#lembrar-reveal .recording .voice-orbit::before,#lembrar-reveal .recording .voice-orbit::after{animation:none}#lembrar-reveal .rec-wave i{transition:none}}
+/* Task view sheet */
+#lembrar-reveal .dialog.sheet{width:100%;max-width:520px;margin:auto auto 0;border-radius:24px 24px 0 0;border-bottom:0;padding:18px 22px calc(20px + env(safe-area-inset-bottom));max-height:92svh}
+#lembrar-reveal .dialog.sheet[open]{animation:lem-sheet-in .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes lem-sheet-in{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media(min-width:700px){#lembrar-reveal .dialog.sheet{margin:auto;border-radius:20px;border-bottom:1px solid #344A63;max-width:480px;padding-bottom:22px}}
+#lembrar-reveal .view-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+#lembrar-reveal .view-tags{display:flex;flex-wrap:wrap;gap:6px}
+#lembrar-reveal .view-tags span{font-size:12px;padding:4px 10px;border-radius:12px;background:#E2E7ED12;color:#B0BECE}
+#lembrar-reveal .view-tags .tag-done{background:#E0A24A26;color:#E0A24A}
+#lembrar-reveal .view-close{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#B0BECE;background:#E2E7ED0d;flex-shrink:0}
+#lembrar-reveal .view-title{font-size:26px;line-height:1.15;letter-spacing:-.03em;color:#E2E7ED;overflow-wrap:anywhere}
+#lembrar-reveal .view-when{color:#B0BECE;font-size:14px;margin-top:8px}
+#lembrar-reveal .view-items-head{display:flex;align-items:baseline;justify-content:space-between;margin:22px 0 6px}
+#lembrar-reveal .view-items-head h3{font-family:"Space Grotesk",sans-serif;font-size:16px;color:#E2E7ED}
+#lembrar-reveal .view-count{font-size:13px;color:#B0BECE;font-variant-numeric:tabular-nums}
+#lembrar-reveal .view-items{list-style:none;margin:0;padding:0}
+#lembrar-reveal .view-items li{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid #E2E7ED17}
+#lembrar-reveal .view-items .item-empty{color:#8EA1B6;font-size:14px;line-height:1.45;border-bottom:0;padding:6px 0 10px}
+#lembrar-reveal .item-check{flex-shrink:0;display:grid;place-items:center;width:26px;height:26px;margin-top:-1px;border-radius:50%;border:1.5px solid #8EA1B6;color:#10243E}
+#lembrar-reveal .item-check svg{width:15px;height:15px;stroke-width:3}
+#lembrar-reveal .view-items li.done .item-check{background:#E0A24A;border-color:#E0A24A}
+#lembrar-reveal .item-text{flex:1;min-width:0;font-size:15px;line-height:1.45;color:#E2E7ED;overflow-wrap:anywhere;padding-top:1px}
+#lembrar-reveal .view-items li.done .item-text{color:#8EA1B6;text-decoration:line-through;text-decoration-color:#8EA1B680}
+#lembrar-reveal .item-del{flex-shrink:0;display:grid;place-items:center;width:32px;height:32px;margin:-3px -6px 0 0;border-radius:50%;color:#8EA1B6}
+#lembrar-reveal .item-del svg{width:16px;height:16px}
+#lembrar-reveal .item-add{display:flex;align-items:center;gap:8px;margin-top:12px}
+#lembrar-reveal .item-add input{flex:1;min-width:0;height:48px;border:1px solid #344A63;border-radius:12px;background:#E2E7ED08;padding:0 14px;font-size:16px;color:#E2E7ED}
+#lembrar-reveal .item-add input::placeholder{color:#E2E7ED66}
+#lembrar-reveal .item-mic,#lembrar-reveal .item-plus{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;flex-shrink:0}
+#lembrar-reveal .item-mic{background:#E0A24A;color:#10243E}
+#lembrar-reveal .item-plus{border:1px solid #344A63;color:#E2E7ED}
+#lembrar-reveal .item-mic svg,#lembrar-reveal .item-plus svg{width:20px;height:20px}
+#lembrar-reveal .item-mic:disabled{opacity:.7}
+#lembrar-reveal .view-ask{margin:22px 0 10px;font-size:13px;color:#8EA1B6;text-align:center}
+#lembrar-reveal .view-actions{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+#lembrar-reveal .view-actions button{min-height:52px;margin:0}
+#lembrar-reveal .item-count{display:inline-flex;align-items:center;gap:3px;margin-left:7px;color:#8EA1B6;font-variant-numeric:tabular-nums}
+#lembrar-reveal .item-count svg{width:13px;height:13px}
+@media(prefers-reduced-motion:reduce){#lembrar-reveal .dialog.sheet[open]{animation:none}}
