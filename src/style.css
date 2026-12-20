@@ -561,3 +561,23 @@ body{font-family:"IBM Plex Sans",sans-serif}
 #lembrar-reveal input[type="date"]::-webkit-date-and-time-value,#lembrar-reveal input[type="time"]::-webkit-date-and-time-value{text-align:left;margin:0}
 #lembrar-reveal .two .field{min-width:0}
 #lembrar-reveal input[type="date"]::-webkit-calendar-picker-indicator,#lembrar-reveal input[type="time"]::-webkit-calendar-picker-indicator{opacity:.7;cursor:pointer}
+#lembrar-reveal .edit-error{margin:4px 0 12px;color:#F3C6BD;background:#5a262033;border:1px solid #d9735f66}
+/* Recording panel: live level, elapsed time and a large stop button. */
+#lembrar-reveal .rec-panel{margin:14px 0 6px;padding:14px 14px 12px;border-radius:16px;background:linear-gradient(180deg,#E0A24A1c,#E0A24A08);border:1px solid #E0A24A66;box-shadow:0 0 0 4px #E0A24A12;text-align:left}
+#lembrar-reveal .rec-head{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:600;color:#E2E7ED}
+#lembrar-reveal .rec-dot{width:11px;height:11px;border-radius:50%;background:#EF5A4C;flex-shrink:0;animation:lem-rec-dot 1.4s ease-out infinite}
+#lembrar-reveal .rec-time{margin-left:auto;font-variant-numeric:tabular-nums;color:#B0BECE;font-weight:500;font-size:14px}
+#lembrar-reveal .rec-wave{display:flex;align-items:center;gap:3px;height:46px;margin:12px 0 14px}
+#lembrar-reveal .rec-wave i{flex:1;min-width:2px;height:100%;border-radius:3px;background:#E0A24A;transform:scaleY(var(--lvl,.14));transition:transform .1s linear;animation:lem-rec-idle .9s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+#lembrar-reveal .rec-panel.metered .rec-wave i{animation:none}
+#lembrar-reveal .rec-stop{display:flex;align-items:center;justify-content:center;gap:11px;width:100%;min-height:58px;border-radius:14px;background:#E0A24A;color:#10243E;font-size:17px;font-weight:700;letter-spacing:-.01em;box-shadow:0 8px 22px #E0A24A33}
+#lembrar-reveal .rec-stop svg{width:19px;height:19px;fill:currentColor;stroke-width:2.4}
+#lembrar-reveal .rec-stop:active{transform:scale(.98)}
+#lembrar-reveal .voice-orbit{position:relative}
+#lembrar-reveal .recording .voice-orbit::before,#lembrar-reveal .recording .voice-orbit::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #E0A24A;pointer-events:none;animation:lem-orb 1.8s ease-out infinite}
+#lembrar-reveal .recording .voice-orbit::after{animation-delay:.9s}
+#lembrar-reveal .recording .wave,#lembrar-reveal .recording #lem-rec-status{display:none}
+@keyframes lem-rec-dot{0%{box-shadow:0 0 0 0 #EF5A4Cb0}70%{box-shadow:0 0 0 9px #EF5A4C00}100%{box-shadow:0 0 0 0 #EF5A4C00}}
+@keyframes lem-rec-idle{from{transform:scaleY(.14)}to{transform:scaleY(.62)}}
+@keyframes lem-orb{from{transform:scale(.82);opacity:.85}to{transform:scale(1.5);opacity:0}}
+@media(prefers-reduced-motion:reduce){#lembrar-reveal .rec-dot,#lembrar-reveal .rec-wave i,#lembrar-reveal .recording .voice-orbit::before,#lembrar-reveal .recording .voice-orbit::after{animation:none}#lembrar-reveal .rec-wave i{transition:none}}
