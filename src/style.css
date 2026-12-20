@@ -509,21 +509,21 @@ body{font-family:"IBM Plex Sans",sans-serif}
 @media(prefers-reduced-motion:reduce){#lembrar-reveal .dock-selection,#lembrar-reveal .dock-tab{transition:none}}
 
 /* Login: the wordmark is the poster; the form sits low, in thumb reach. */
-#lembrar-reveal .mobile:has([data-screen="login"]:not([hidden]))::before{opacity:1;background-image:linear-gradient(180deg,#10243e00 0%,#10243e14 28%,#10243ec4 54%,#10243E 72%),var(--auth-art)}
+#lembrar-reveal .mobile:has([data-screen="login"]:not([hidden]))::before{opacity:1;background-image:linear-gradient(180deg,#10243e33 0%,#10243e55 30%,#10243ecc 58%,#10243E 80%),var(--auth-art)}
 #lembrar-reveal .screen.login{padding:30px 28px 26px}
-#lembrar-reveal .auth-brand{transform:none}
+#lembrar-reveal .auth-brand{display:none}
 #lembrar-reveal .auth-mark,#lembrar-reveal .auth-open .auth-mark{width:40px;height:40px;border-radius:11px;transform:none}
 #lembrar-reveal .auth-mark svg{width:23px;height:23px}
 #lembrar-reveal .auth-intro{display:none}
-#lembrar-reveal .auth-stage{display:flex;flex-direction:column;justify-content:flex-end;min-height:0;flex:1}
-#lembrar-reveal .auth-form{padding:0;margin-top:auto}
+#lembrar-reveal .auth-stage{display:flex;flex-direction:column;justify-content:center;min-height:0;flex:1;padding-bottom:13svh}
+#lembrar-reveal .auth-form{padding:0;margin:0}
 #lembrar-reveal .auth-form .auth-title{font-size:clamp(62px,19vw,80px);line-height:.88;letter-spacing:-.068em;margin:0 0 0 -4px;max-width:none;color:#E2E7ED;white-space:nowrap}
 #lembrar-reveal .auth-title em{font-style:normal;color:#E0A24A}
 #lembrar-reveal .auth-tagline{font-size:16px;line-height:1.45;color:#B0BECE;margin:14px 0 34px}
 #lembrar-reveal .auth-form .field{margin:0 0 24px;gap:4px}
 #lembrar-reveal .auth-form .field label{font-size:13px;color:#B0BECE;letter-spacing:.01em}
-#lembrar-reveal .field-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-#lembrar-reveal .field-row .link{min-height:32px;padding:4px 0;font-size:13px}
+#lembrar-reveal .forgot-row{display:flex;justify-content:flex-end;margin:-16px 0 18px}
+#lembrar-reveal .forgot-row .link{min-height:36px;padding:6px 0;font-size:13px}
 #lembrar-reveal .auth-form .field input{height:46px;min-height:46px;background:transparent;border:0;border-bottom:1px solid #E2E7ED3d;border-radius:0;padding:8px 0;font-size:17px;color:#E2E7ED;transition:border-color .2s ease,box-shadow .2s ease}
 #lembrar-reveal .auth-form .password input{padding-right:42px}
 #lembrar-reveal .auth-form .password button{right:-6px}
