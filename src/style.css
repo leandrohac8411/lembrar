@@ -422,7 +422,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #lembrar-reveal .auth-form .field input{background:#E2E7ED0A;border-color:#E2E7ED42;border-radius:8px;height:48px}
 #lembrar-reveal .auth-form .field label{font-size:13px;font-weight:400}
 #lembrar-reveal .auth-form .primary{margin-top:8px;min-height:51px}
-#lembrar-reveal .auth-back{display:flex;align-items:center;gap:4px;font-size:12px;min-height:44px;color:#B0BECE;padding:0}
+
 #lembrar-reveal .auth-open .auth-brand{transform:translateY(0)}
 #lembrar-reveal .auth-open .auth-mark{transform:scale(.91)}
 #lembrar-reveal .auth-open .auth-intro{opacity:0;transform:translateY(-65px);visibility:hidden;pointer-events:none}
@@ -450,7 +450,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 @keyframes lembrar-shine{0%,32%{transform:translateY(80px) rotate(-25deg);opacity:0}42%{opacity:.85}72%,100%{transform:translateY(-320px) rotate(-25deg);opacity:0}}
 @keyframes lembrar-form-in{0%,38%{transform:translateY(130px);opacity:0}65%{opacity:1}100%{transform:translateY(0);opacity:1}}
 @keyframes lembrar-header-in{0%,43%{transform:translateY(42px);opacity:0}85%,100%{transform:translateY(0);opacity:1}}
-#lembrar-reveal .auth-back{color:#E0A24A;gap:7px}
+
 @media(prefers-reduced-motion:reduce){#lembrar-reveal .opening-reveal{display:none!important}#lembrar-reveal .opening-playing .auth-form,#lembrar-reveal .opening-playing .auth-brand{animation:none}}
 
 html,body{margin:0;min-height:100%;background:#10243E;color:#E2E7ED;color-scheme:dark}

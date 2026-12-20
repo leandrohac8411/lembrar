@@ -1,7 +1,7 @@
 import './style.css';
 import {createClient} from '@supabase/supabase-js';
-import {createIcons, ArrowRight, ArrowUpRight, AudioLines, Bell, CalendarDays, Check, ChevronLeft, ChevronRight, Eye, House, ListChecks, LockKeyhole, LogOut, Menu, Mic, Plus, RotateCcw, Search, Settings, ShieldCheck, Sparkles, Square, Users, UsersRound, Volume2} from 'lucide';
-const icons={ArrowRight,ArrowUpRight,AudioLines,Bell,CalendarDays,Check,ChevronLeft,ChevronRight,Eye,House,ListChecks,LockKeyhole,LogOut,Menu,Mic,Plus,RotateCcw,Search,Settings,ShieldCheck,Sparkles,Square,Users,UsersRound,Volume2};
+import {createIcons, ArrowRight, ArrowUpRight, AudioLines, Bell, CalendarDays, Check, ChevronLeft, ChevronRight, Eye, House, ListChecks, LockKeyhole, LogOut, Menu, Mic, Plus, Search, Settings, ShieldCheck, Sparkles, Square, Users, UsersRound, Volume2} from 'lucide';
+const icons={ArrowRight,ArrowUpRight,AudioLines,Bell,CalendarDays,Check,ChevronLeft,ChevronRight,Eye,House,ListChecks,LockKeyhole,LogOut,Menu,Mic,Plus,Search,Settings,ShieldCheck,Sparkles,Square,Users,UsersRound,Volume2};
 import {localDate,localTime,dateKey,formatDate,cap,initials,normalize,parts,toIso,dateLabel,groupTasks} from './model.js';
 
 const root=document.getElementById('lembrar-reveal');
@@ -191,7 +191,7 @@ root.addEventListener('click',async e=>{
  if(b.dataset.person){person=b.dataset.person;renderAll();}
  if(b.dataset.day){selectedDate=b.dataset.day;renderCalendar();iconsRefresh();}
 });
-$('#lem-auth-enter').onclick=()=>setAuth(true);$('#lem-auth-back').onclick=()=>playOpening();
+$('#lem-auth-enter').onclick=()=>setAuth(true);
 $('#lem-login').addEventListener('submit',async e=>{e.preventDefault();const submit=e.currentTarget.querySelector('[type=submit]');submit.disabled=true;$('#lem-login-notice').hidden=true;try{ensureDb();const {error}=await db.auth.signInWithPassword({email:$('#lem-email').value.trim(),password:$('#lem-password').value});if(error)throw Error('E-mail ou senha inválidos, ou conta ainda não liberada.');$('#lem-password').value='';}catch(e){loginNotice(e.message)}finally{submit.disabled=false;}});
 $('#lem-eye').onclick=()=>{const x=$('#lem-password');x.type=x.type==='password'?'text':'password';$('#lem-eye').setAttribute('aria-label',x.type==='text'?'Ocultar senha':'Mostrar senha')};
 $('#lem-forgot').onclick=async()=>{try{ensureDb();const email=$('#lem-email').value.trim();if(!email)throw Error('Informe o seu e-mail.');check(await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/'}));loginNotice('Se o e-mail estiver cadastrado, você receberá o link de recuperação.');}catch(e){loginNotice(e.message);}};
