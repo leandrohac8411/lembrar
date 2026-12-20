@@ -541,3 +541,9 @@ body{font-family:"IBM Plex Sans",sans-serif}
 #lembrar-reveal .global-notice{position:fixed;top:calc(env(safe-area-inset-top) + 74px);left:50%;transform:translateX(-50%);width:min(calc(100% - 32px),488px);margin:0;z-index:30;box-shadow:0 12px 32px #05111b80}
 @media(max-width:360px){#lembrar-reveal .screen.login{padding-top:calc(24px + env(safe-area-inset-top))}#lembrar-reveal .global-notice{margin:0}}
 @media(min-width:700px){#lembrar-reveal .screen.login{padding-top:36px;min-height:calc(100svh - 32px)}#lembrar-reveal .global-notice{top:89px}}
+/* Dock glass: more see-through, a light rim along the top edge and a soft sheen, like frosted glass catching light. */
+#lembrar-reveal .glass-dock{border-color:transparent;background:linear-gradient(180deg,#e2e7ed1c 0%,#e2e7ed06 48%,#10243e2e 100%),#10243e5c;-webkit-backdrop-filter:blur(22px) saturate(185%) brightness(1.06);backdrop-filter:blur(22px) saturate(185%) brightness(1.06);box-shadow:0 18px 42px #040c1685,0 2px 8px #040c1645,inset 0 1px 0 #ffffff33,inset 0 -1px 0 #ffffff0d}
+#lembrar-reveal .glass-dock::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(168deg,#ffffff6b 0%,#ffffff17 32%,#ffffff05 62%,#ffffff2b 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+#lembrar-reveal .glass-dock::after{content:"";position:absolute;inset:1px;z-index:-2;border-radius:inherit;background:radial-gradient(120% 95% at 50% -35%,#ffffff1f,#ffffff00 62%);pointer-events:none}
+#lembrar-reveal .dock-selection{background:linear-gradient(180deg,#e0a24a2b,#e0a24a0d),#ffffff0a;border-color:#e0a24a52;box-shadow:inset 0 1px 0 #ffffff2e,0 4px 14px #0813213d}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#lembrar-reveal .glass-dock{background:#223b55f5}}
